@@ -1,0 +1,19 @@
+aws_region       = "us-east-1"
+project_name     = "vpc-alb-asg-lab"
+environment      = "dev"
+
+# Replace with your own current public IP followed by /32.
+# Example only; do not copy this documentation address.
+allowed_ssh_cidr = "203.0.113.10/32"
+
+# Create this EC2 key pair in us-east-1 before applying.
+key_pair_name = "YOUR_EXISTING_EC2_KEY_PAIR"
+
+bastion_instance_type = "t3.micro"
+app_instance_type     = "t3.micro"
+
+asg_min_size         = 2
+asg_desired_capacity = 2
+asg_max_size         = 4
+cpu_target_value     = 50
+root_volume_size     = 8
