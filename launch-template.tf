@@ -31,7 +31,7 @@ resource "aws_launch_template" "app" {
     apt-get update
     DEBIAN_FRONTEND=noninteractive apt-get install -y nginx stress-ng
     systemctl enable nginx
-    cat > /var/www/html/index.html <<'HTML'
+    cat > /var/www/html/index.html <<HTML
     <!doctype html>
     <html>
       <head><title>Terraform Auto Scaling Lab</title></head>

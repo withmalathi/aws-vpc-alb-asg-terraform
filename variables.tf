@@ -1,7 +1,18 @@
 variable "aws_region" {
   description = "AWS region for this deployment."
   type        = string
-  default     = "us-east-1"
+  default     = "us-west-2"
+}
+
+variable "availability_zones" {
+  description = "Two AWS Availability Zones for the deployment."
+  type        = list(string)
+  default     = ["us-west-2a", "us-west-2b"]
+
+  validation {
+    condition     = length(var.availability_zones) == 2
+    error_message = "Provide exactly two Availability Zones."
+  }
 }
 
 variable "project_name" {
@@ -49,8 +60,11 @@ variable "allowed_ssh_cidr" {
   type        = string
 
   validation {
-    condition     = can(cidrhost(var.allowed_ssh_cidr, 0))
-    error_message = "allowed_ssh_cidr must be a valid CIDR block."
+    condition = (
+      can(cidrhost(var.allowed_ssh_cidr, 0)) &&
+      can(regex("/32$", var.allowed_ssh_cidr))
+    )
+    error_message = "allowed_ssh_cidr must be a valid /32 CIDR for your public IP."
   }
 }
 

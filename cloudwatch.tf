@@ -12,11 +12,11 @@ resource "aws_cloudwatch_dashboard" "asg" {
         width  = 12
         height = 6
         properties = {
-          title   = "Auto Scaling Group average CPU utilization"
-          view    = "timeSeries"
-          region  = var.aws_region
-          period  = 60
-          stat    = "Average"
+          title  = "Auto Scaling Group average CPU utilization"
+          view   = "timeSeries"
+          region = var.aws_region
+          period = 60
+          stat   = "Average"
           metrics = [
             ["AWS/EC2", "CPUUtilization", "AutoScalingGroupName", aws_autoscaling_group.app.name]
           ]
