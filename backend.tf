@@ -1,6 +1,6 @@
 terraform {
   backend "s3" {
-    bucket       = "REPLACE_WITH_YOUR_S3_STATE_BUCKET"
+    bucket       = "vpc-alb-asg-tfstate-1795857797-26538"
     key          = "aws-vpc-alb-asg-terraform/terraform.tfstate"
     region       = "us-west-2"
     encrypt      = true
