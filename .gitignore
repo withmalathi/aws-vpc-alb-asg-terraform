@@ -20,3 +20,4 @@
 
 # Terraform crash logs
 crash.log
+tfplan
