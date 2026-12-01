@@ -294,7 +294,19 @@ This approach helps us understand the complete infrastructure lifecycle rather t
 
 Before starting, we need the following tools and access.
 
-### 4.1 Required Tools
+### 4.1 IAM Setup – User, Group, Permissions and Access Key
+
+For this project, we created a dedicated IAM user group named `VPC-ALB-ASG-Terraform-Lab`.
+
+The setup involved:
+
+- Creating the IAM user group.
+- Attaching the required AWS service permissions to the group.
+- Creating a dedicated IAM user and adding the user to the group.
+- Generating an access key for AWS CLI authentication.
+- Configuring a separate AWS CLI profile named `vpc-alb-asg-lab`.
+
+### 4.2 Required Tools
 
 | Tool | Purpose |
 |---|---|
@@ -306,7 +318,7 @@ Before starting, we need the following tools and access.
 | WSL Ubuntu | Linux development environment |
 | SSH client | Connect to EC2 instances |
 
-### 4.2 Verify Terraform
+### 4.3 Verify Terraform
 
 **What are we doing?**
 
@@ -326,7 +338,7 @@ The version used for this project was:
 Terraform v1.17.2
 ```
 
-### 4.3 Verify AWS CLI
+### 4.4 Verify AWS CLI
 
 **Command:**
 
@@ -336,13 +348,13 @@ aws --version
 
 The AWS CLI version should be displayed.
 
-### 4.4 Verify Git
+### 4.5 Verify Git
 
 ```bash
 git --version
 ```
 
-### 4.5 AWS Permissions
+### 4.6 AWS Permissions
 
 For this learning lab, we used a dedicated IAM user and an IAM group named:
 
@@ -364,7 +376,7 @@ These permissions were used to complete the learning exercise.
 
 **Security note:** Broad service-level full-access policies are not recommended for production. Production environments should use least-privilege policies that grant only the actions and resources required.
 
-### 4.6 Configure AWS CLI Profile
+### 4.7 Configure AWS CLI Profile
 
 We used a separate AWS CLI profile for this project.
 
