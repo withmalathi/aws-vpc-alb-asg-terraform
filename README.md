@@ -421,15 +421,15 @@ This section documents the implementation from the initial setup through infrast
 
 ### Phase 1: Verify Tools and Prepare the Environment
 
-**Frame — What are we doing?**
+**Frame - What are we doing?**
 
 We begin by verifying Terraform, AWS CLI, and Git. We also prepare the AWS CLI profile and check the AWS account identity.
 
-**Lead — Why are we doing it?**
+**Lead - Why are we doing it?**
 
 Before creating cloud resources, we must ensure that our tools are installed and that the CLI is authenticated against the intended AWS account.
 
-**Operate — Commands**
+**Operate - Commands**
 
 ```bash
 terraform version
@@ -468,7 +468,7 @@ aws ec2 describe-availability-zones \
   --output table
 ```
 
-**Wrap — Verification**
+**Verification**
 
 We confirmed the installed tools, AWS identity, and Availability Zones before proceeding.
 
@@ -480,15 +480,15 @@ We confirmed the installed tools, AWS identity, and Availability Zones before pr
 
 ### Phase 2: Create IAM Group and Dedicated IAM User
 
-**Frame — What are we doing?**
+**Frame - What are we doing?**
 
 We create a dedicated IAM group and a separate IAM user for the Terraform lab.
 
-**Lead — Why are we doing it?**
+**Lead - Why are we doing it?**
 
 Using a dedicated identity helps separate project access from other AWS activities.
 
-**Operate — AWS Console steps**
+**Operate - AWS Console steps**
 
 1. Open the IAM service.
 2. Create a group named `VPC-ALB-ASG-Terraform-Lab`.
@@ -501,7 +501,7 @@ Using a dedicated identity helps separate project access from other AWS activiti
 
 **Important:** Access keys and secret keys must remain private. Never publish them in a repository, README, or screenshot.
 
-**Wrap — Verification**
+**Verification**
 
 We verified that the IAM group and user were created and that the AWS CLI profile could authenticate successfully.
 
@@ -543,17 +543,17 @@ We verified that the IAM group and user were created and that the AWS CLI profil
 
 ### Phase 3: Prepare the Terraform Project and S3 Backend
 
-**Frame — What are we doing?**
+**Frame - What are we doing?**
 
 We prepare the project directory, configure Terraform, and establish a remote S3 backend for Terraform state.
 
-**Lead — Why are we doing it?**
+**Lead - Why are we doing it?**
 
 Terraform state records the relationship between our Terraform configuration and the actual AWS resources.
 
 A remote backend helps centralize state storage and supports collaborative infrastructure management.
 
-**Operate — Prepare the project**
+**Operate - Prepare the project**
 
 Move into the project directory:
 
@@ -641,7 +641,7 @@ cat versions.tf
 cat provider.tf
 ```
 
-**Wrap — Verification**
+**Verification**
 
 We verified the S3 backend configuration, Terraform version requirements, AWS provider configuration, and local Git exclusions.
 
@@ -665,15 +665,15 @@ We verified the S3 backend configuration, Terraform version requirements, AWS pr
 
 ### Phase 4: Configure SSH Access and Terraform Variables
 
-**Frame — What are we doing?**
+**Frame - What are we doing?**
 
 We prepare an EC2 key pair, identify the administrator's public IP address, and configure Terraform input variables.
 
-**Lead — Why are we doing it?**
+**Lead - Why are we doing it?**
 
 The bastion host needs controlled SSH access. We use a dedicated key pair and restrict inbound SSH access to the administrator's public IP.
 
-**Operate — AWS Console**
+**Operate - AWS Console**
 
 Create a dedicated EC2 key pair.
 
@@ -711,7 +711,7 @@ Do not commit `terraform.tfvars` if it contains environment-specific or sensitiv
 terraform fmt -recursive
 ```
 
-**Wrap — Verification**
+**Verification**
 
 We confirmed that the SSH CIDR was restricted, the key pair was available, and the Terraform configuration files were formatted.
 
@@ -733,11 +733,11 @@ We confirmed that the SSH CIDR was restricted, the key pair was available, and t
 
 ### Phase 5: Initialize, Validate, and Plan Terraform
 
-**Frame — What are we doing?**
+**Frame - What are we doing?**
 
 We initialize Terraform, validate the configuration, review provider dependencies, and generate an execution plan.
 
-**Lead — Why are we doing it?**
+**Lead - Why are we doing it?**
 
 Terraform initialization downloads the required provider plugins and prepares the configured backend.
 
@@ -745,7 +745,7 @@ Validation checks whether the Terraform configuration is structurally valid.
 
 The plan helps us review the resources Terraform intends to create or modify before making changes to AWS.
 
-**Operate — Initialize Terraform**
+**Operate - Initialize Terraform**
 
 ```bash
 terraform init
@@ -803,7 +803,7 @@ terraform show -no-color tfplan | tail -n 30
 
 **Important:** The original deployment plan is historical. Do not apply a stale saved plan. A new plan must be generated and reviewed if the lab is intentionally recreated.
 
-**Wrap — Verification**
+**Verification**
 
 During the original deployment, Terraform successfully validated the configuration and generated a plan showing 28 resources to add.
 
@@ -827,17 +827,17 @@ During the original deployment, Terraform successfully validated the configurati
 
 ### Phase 6: Deploy and Verify AWS Infrastructure
 
-**Frame — What are we doing?**
+**Frame - What are we doing?**
 
 We apply the reviewed Terraform configuration to provision the AWS infrastructure.
 
-**Lead — Why are we doing it?**
+**Lead - Why are we doing it?**
 
 The apply operation creates the resources defined in the Terraform configuration.
 
 It is the point at which our infrastructure configuration becomes actual AWS resources.
 
-**Operate — Historical deployment command**
+**Operate - Historical deployment command**
 
 The original deployment used:
 
@@ -881,7 +881,7 @@ HTTP/1.1 200 OK
 
 The actual ALB endpoint was temporary and is no longer active.
 
-**Wrap — Verification**
+**Verification**
 
 We confirmed that the original deployment created 28 resources and that the application returned HTTP 200 through the ALB.
 
@@ -907,19 +907,19 @@ We confirmed that the original deployment created 28 resources and that the appl
 
 ### Phase 7: Access Private EC2 Instances and Generate CPU Load
 
-**Frame — What are we doing?**
+**Frame - What are we doing?**
 
 We access the bastion host and use it to connect to private application instances.
 
 We also inspect the application instances and generate controlled CPU load.
 
-**Lead — Why are we doing it?**
+**Lead - Why are we doing it?**
 
 Private instances do not have public IP addresses. A bastion host provides a controlled administrative entry point.
 
 CPU load generation helps us observe instance metrics and understand how the Auto Scaling policy and CloudWatch monitoring work.
 
-**Operate — Start the SSH agent**
+**Operate - Start the SSH agent**
 
 On the local machine:
 
@@ -989,7 +989,7 @@ This command creates CPU load for five minutes on one CPU worker.
 
 Generating CPU load does not automatically prove that the Auto Scaling Group scaled out. We must inspect the actual CloudWatch metrics and Auto Scaling activity history to confirm whether a scaling event occurred.
 
-**Wrap — Verification**
+**Verification**
 
 We successfully accessed the private instances through the bastion host, checked CPU resources, verified the stress tool, and generated controlled CPU load.
 
