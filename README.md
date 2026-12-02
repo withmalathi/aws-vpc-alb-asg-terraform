@@ -1,5 +1,7 @@
 # AWS VPC + Application Load Balancer + Auto Scaling with Terraform
 
+![AWS VPC and Auto Scaling with Terraform](diagram/aws-vpc-and-auto-scaling-with-terraform.png)
+
 **A hands-on AWS Infrastructure as Code project demonstrating a secure, multi-AZ application architecture using Terraform.**
 
 This project provisions an AWS VPC across two Availability Zones, public and private subnets, an Internet Gateway, a NAT Gateway, a bastion host, an internet-facing Application Load Balancer, private EC2 application instances, an Auto Scaling Group, CPU-based target tracking, CloudWatch monitoring, and remote Terraform state management using Amazon S3.
@@ -106,59 +108,9 @@ This project demonstrates the infrastructure components needed for that type of 
 
 The infrastructure is deployed in the AWS Oregon region (`us-west-2`) across two Availability Zones.
 
-<details>
-<summary><strong>View architecture diagram</strong></summary>
 
-```mermaid
-flowchart TB
-    Internet((Internet))
+![AWS VPC architecture with Terraform and Auto Scaling](diagram/aws-vpc-alb-asg-terraform.png)
 
-    subgraph AWS["AWS Region: us-west-2"]
-        subgraph VPC["VPC: 10.0.0.0/16"]
-
-            IGW["Internet Gateway"]
-
-            subgraph AZ1["Availability Zone: us-west-2a"]
-                PUB1["Public Subnet<br/>10.0.1.0/24"]
-                ALB["Application Load Balancer"]
-                BASTION["Bastion EC2"]
-                NAT["NAT Gateway + Elastic IP"]
-                PRIV1["Private Subnet<br/>10.0.11.0/24"]
-                APP1["Application EC2"]
-            end
-
-            subgraph AZ2["Availability Zone: us-west-2b"]
-                PUB2["Public Subnet<br/>10.0.2.0/24"]
-                PRIV2["Private Subnet<br/>10.0.12.0/24"]
-                APP2["Application EC2"]
-            end
-
-            TG["Application Target Group"]
-            ASG["Auto Scaling Group"]
-            CW["CloudWatch Dashboard<br/>and Target Tracking"]
-            S3["Amazon S3<br/>Terraform Remote State"]
-        end
-    end
-
-    Internet --> IGW
-    IGW --> ALB
-    IGW --> BASTION
-    ALB --> TG
-    TG --> APP1
-    TG --> APP2
-    ASG --> APP1
-    ASG --> APP2
-    PRIV1 --> NAT
-    PRIV2 --> NAT
-    NAT --> IGW
-    BASTION -. SSH .-> APP1
-    BASTION -. SSH .-> APP2
-    ASG --> CW
-    Terraform["Terraform"] --> VPC
-    Terraform --> S3
-```
-
-</details>
 
 **Architecture diagram (static image for mobile and GitHub preview):**
 
@@ -166,7 +118,7 @@ flowchart TB
 
 **Additional architecture view:**
 
-![AWS VPC and Auto Scaling with Terraform](diagram/aws-vpc-and-auto-scaling-with-terraform.png)
+
 
 ![Editable AWS VPC architecture preview](diagram/aws_vpc_architecture_editable-Page-2.drawio.png)
 
