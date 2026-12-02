@@ -161,6 +161,8 @@ flowchart TB
     Terraform --> S3
 ```
 
+![AWS VPC, ALB and Auto Scaling architecture](images/aws-vpc-alb-asg-architecture.png)
+
 The diagram represents the logical architecture. It does not mean that every component is currently running.
 
 ### 3.2 Network Design
@@ -413,158 +415,6 @@ The project excludes generated and sensitive local files.
 
 Example `.gitignore` entries:
 
-<<<<<<< Updated upstream
-This approach helps us understand the complete infrastructure lifecycle rather than simply executing commands.
-
----
-
-## 4. Prerequisites
-
-Before starting, we need the following tools and access.
-
-### 4.1 IAM Setup – User, Group, Permissions and Access Key
-
-For this project, we created a dedicated IAM user group named `VPC-ALB-ASG-Terraform-Lab`.
-
-The setup involved:
-
-- Creating the IAM user group.
-- Attaching the required AWS service permissions to the group.
-- Creating a dedicated IAM user and adding the user to the group.
-- Generating an access key for AWS CLI authentication.
-- Configuring a separate AWS CLI profile named `vpc-alb-asg-lab`.
-
-### 4.2 Required Tools
-
-| Tool | Purpose |
-|---|---|
-| AWS Account | Create AWS resources |
-| AWS CLI | Interact with AWS from the terminal |
-| Terraform | Provision infrastructure as code |
-| Git | Version control |
-| GitHub | Store project code |
-| WSL Ubuntu | Linux development environment |
-| SSH client | Connect to EC2 instances |
-
-### 4.3 Verify Terraform
-
-**What are we doing?**
-
-We are checking whether Terraform is installed and available.
-
-**Command:**
-
-```bash
-terraform version
-```
-
-**Expected result:** Terraform should display the installed version.
-
-The version used for this project was:
-
-```text
-Terraform v1.17.2
-```
-
-### 4.4 Verify AWS CLI
-
-**Command:**
-
-```bash
-aws --version
-```
-
-The AWS CLI version should be displayed.
-
-### 4.5 Verify Git
-
-```bash
-git --version
-```
-
-### 4.6 AWS Permissions
-
-For this learning lab, we used a dedicated IAM user and an IAM group named:
-
-```text
-VPC-ALB-ASG-Terraform-Lab
-```
-
-The group was configured with broad permissions across services used by the project, including:
-
-- EC2
-- S3
-- VPC
-- Auto Scaling
-- CloudWatch
-- Elastic Load Balancing
-- IAM
-
-These permissions were used to complete the learning exercise.
-
-**Security note:** Broad service-level full-access policies are not recommended for production. Production environments should use least-privilege policies that grant only the actions and resources required.
-
-### 4.7 Configure AWS CLI Profile
-
-We used a separate AWS CLI profile for this project.
-
-```bash
-aws configure --profile vpc-alb-asg-lab
-```
-
-The AWS CLI prompts for:
-
-- AWS Access Key ID
-- AWS Secret Access Key
-- Default region name
-- Default output format
-
-Use your own credentials locally. Never commit credentials to GitHub or include them in screenshots.
-
-Set the project environment:
-
-```bash
-export AWS_PROFILE=vpc-alb-asg-lab
-export AWS_DEFAULT_REGION=us-west-2
-```
-
-Verify the authenticated AWS identity:
-
-```bash
-aws sts get-caller-identity \
-  --profile vpc-alb-asg-lab \
-  --region us-west-2
-```
-
-**Why do we verify this?**
-
-It confirms which AWS identity and account the CLI is using before we create infrastructure.
-
----
-
-## 5. Advantages and Limitations
-
-### Advantages
-
-1. **Infrastructure as Code:** Infrastructure is defined and version-controlled using Terraform.
-2. **Network isolation:** Public-facing and private application components are separated.
-3. **Controlled access:** Security groups restrict communication between infrastructure layers.
-4. **Load balancing:** Incoming HTTP requests are distributed across healthy targets.
-5. **Auto Scaling:** The ASG can adjust application capacity according to its configured scaling policy.
-6. **Health-based replacement:** Unhealthy instances can be replaced automatically by the ASG.
-7. **Monitoring:** CloudWatch provides visibility into CPU utilization and scaling-related metrics.
-8. **Remote state:** S3 provides centralized Terraform state storage and native locking.
-
-### Limitations
-
-1. **Single NAT Gateway:** The NAT Gateway is a potential single point of failure and can introduce cross-AZ data charges.
-2. **HTTP only:** The lab uses HTTP port 80 and does not implement HTTPS.
-3. **Bastion dependency:** SSH administration depends on the availability and security of the bastion host.
-4. **Lab IAM permissions:** The IAM group used broad permissions rather than a production least-privilege policy.
-5. **Basic application:** NGINX is used to demonstrate infrastructure behavior, not a complete production application.
-6. **Scaling validation:** The CPU-based policy was configured and load was generated, but a CPU-triggered scale-out or scale-in event was not confirmed in the recorded activity history.
-7. **Cost:** NAT Gateway, EC2, ALB, EBS, and other AWS resources can generate charges.
-=======
 ```gitignore
 .terraform/
 *.tfstate
@@ -578,7 +428,6 @@ tfplan
 ```
 
 Review the actual `.gitignore` in the repository before committing.
->>>>>>> Stashed changes
 
 ---
 
