@@ -161,7 +161,7 @@ flowchart TB
     Terraform --> S3
 ```
 
-![AWS VPC, ALB and Auto Scaling architecture](images/aws-vpc-alb-asg-architecture.png)
+![AWS VPC, ALB and Auto Scaling architecture](diagram/aws_vpc_architecture_editable-Page-2.drawio.png)
 
 The diagram represents the logical architecture. It does not mean that every component is currently running.
 
